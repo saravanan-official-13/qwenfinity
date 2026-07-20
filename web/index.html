@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QWENFINITY · Raiden Orchestrator</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2034%2022'%3E%3Cpath%20d='M17,11C17,7,13,5.5,10,5.5C4.5,5.5,4.5,16.5,10,16.5C13,16.5,17,15,17,11C17,7,21,5.5,24,5.5C29.5,5.5,29.5,16.5,24,16.5C21,16.5,17,15,17,11Z'%20fill='none'%20stroke='%23A100FF'%20stroke-width='2.6'/%3E%3Ccircle%20cx='17'%20cy='11'%20r='2.2'%20fill='%23A100FF'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7 10.5 16M17 7 13.5 16"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3 2.5 2.5 0 0 0 3-2.5V5.5A2.5 2.5 0 0 0 9 3Z"/><path d="M15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m14 6-6 6M16 8 8 16M4 20h8M13 3l4 4-3 3-4-4z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="2"/><path d="M5 12a7 7 0 0 1 7-7M19 12a7 7 0 0 1-7 7M8.5 12a3.5 3.5 0 0 1 3.5-3.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 5 6v5c0 4 3 7 7 9 4-2 7-5 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11 8 6l4 4 4-4 5 5-9 9z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.2"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/></symbol>
+  <symbol id="i-gallery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
+</svg>
+
+<div class="aurora"><i></i><i></i><i></i></div>
+
+<div class="app">
+  <!-- BRAND RAIL -->
+  <aside class="rail">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 34 22" role="img" aria-label="QWENFINITY">
+        <defs><linearGradient id="qf-grad" x1="0" y1="0" x2="34" y2="22" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#C2A3FF"/><stop offset=".5" stop-color="#A100FF"/><stop offset="1" stop-color="#00C2A8"/>
+        </linearGradient></defs>
+        <path d="M17 11 C17 7 13 5.5 10 5.5 C4.5 5.5 4.5 16.5 10 16.5 C13 16.5 17 15 17 11 C17 7 21 5.5 24 5.5 C29.5 5.5 29.5 16.5 24 16.5 C21 16.5 17 15 17 11 Z"
+          fill="none" stroke="url(#qf-grad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="17" cy="11" r="2.2" fill="#F1EFFA"/>
+      </svg>
+      <div><h1>QWENFINITY</h1><p>Infinite agents on Qwen</p></div>
+    </div>
+    <div class="nav-group">Orchestrator</div>
+    <div class="nav-item active" data-view="mc"><svg class="ic"><use href="#i-bolt"/></svg> <span class="label">Raiden</span> <span class="tk">direct</span></div>
+    <div class="nav-group">Pipelines</div>
+    <div class="nav-item" data-view="cortex"><svg class="ic"><use href="#i-brain"/></svg> <span class="label">Cortex</span> <span class="tk">recall</span></div>
+    <div class="nav-item" data-view="edge"><svg class="ic"><use href="#i-radio"/></svg> <span class="label">Edge</span> <span class="tk">assess</span></div>
+    <div class="nav-item" data-view="senate"><svg class="ic"><use href="#i-gavel"/></svg> <span class="label">Senate</span> <span class="tk">infer</span></div>
+    <div class="nav-item" data-view="autopilot"><svg class="ic"><use href="#i-cog"/></svg> <span class="label">Autopilot</span> <span class="tk">execute</span></div>
+    <div class="nav-item" data-view="studio"><svg class="ic"><use href="#i-film"/></svg> <span class="label">Studio</span> <span class="tk">narrate</span></div>
+    <div class="nav-group">Platform</div>
+    <div class="nav-item" data-view="gallery"><svg class="ic"><use href="#i-gallery"/></svg> <span class="label">Gallery</span> <span class="tk">cache</span></div>
+    <div class="nav-item" data-view="guardian"><svg class="ic"><use href="#i-shield"/></svg> <span class="label">Guardian</span></div>
+    <div class="nav-item" data-view="telemetry"><svg class="ic"><use href="#i-pulse"/></svg> <span class="label">Telemetry</span></div>
+    <div class="spacer"></div>
+    <div class="rail-foot">
+      <div class="mode-chip"><span id="mode-dot" class="dot"></span> <span id="mode">connecting…</span></div>
+    </div>
+  </aside>
+
+  <!-- CANVAS -->
+  <main class="canvas">
+    <header class="topbar">
+      <div><div class="title" id="vtitle">Raiden</div><div class="sub" id="vsub">Give QWENFINITY a goal. Raiden plans, routes, and fires it across every pipeline.</div></div>
+      <div class="spacer"></div>
+      <span class="metric"><span id="hb-ai" class="dot"></span> Qwen</span>
+      <span class="metric"><span id="hb-ds" class="dot"></span> DashScope</span>
+      <span class="metric">calls <b id="m-calls">0</b></span>
+      <span class="metric gov-pill" id="m-gov">cost <b id="m-cost">$0</b></span>
+    </header>
+
+    <!-- RAIDEN · ORCHESTRATOR -->
+    <section id="view-mc" class="view active">
+      <div class="grid c2">
+        <div class="stack">
+          <div class="card glass">
+            <h2><svg class="ic" style="width:18px;color:var(--core)"><use href="#i-bolt"/></svg> Command</h2>
+            <p class="lead">One goal. Raiden plans the pipelines, chains them, and reports back — each pipeline's output lands in its own tab.</p>
+            <div class="console">
+              <textarea id="mc-goal" placeholder="e.g. Review whether we should renew the Globex contract given their risk.">Review whether we should renew the contract with Globex Corp given their risk profile.</textarea>
+              <button class="btn go" id="mc-run" onclick="mcRun()"><svg class="ic" style="width:15px"><use href="#i-arrow"/></svg> Run</button>
+            </div>
+            <div class="nav-group" style="padding:14px 0 4px">Playbooks</div>
+            <div id="mc-playbooks" class="chips"></div>
+          </div>
+          <div class="card">
+            <h2><svg class="ic" style="width:18px;color:var(--core)"><use href="#i-shield"/></svg> Governor</h2>
+            <p class="lead">Every goal passes a responsible-AI gate. Live spend is capped.</p>
+            <div id="mc-gov" class="stats"></div>
+          </div>
+        </div>
+        <div class="card" style="min-height:420px">
+          <h2><svg class="ic" style="width:18px;color:var(--core)"><use href="#i-pulse"/></svg> Orchestration</h2>
+          <p class="lead">Watch the plan execute pipeline by pipeline. Completed pipelines light up in the rail.</p>
+          <div id="mc-out"><div class="empty">Run a goal to see Raiden orchestrate every pipeline.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORTEX -->
+    <section id="view-cortex" class="view">
+      <div class="grid c2">
+        <div class="stack">
+          <div class="card">
+            <h2><span class="eyebrow track">Recall pipeline</span> Cortex</h2>
+            <div id="cx-stats" class="stats"></div>
+            <label>New memory</label>
+            <textarea id="cx-text">Globex Corp is a strategic vendor; escalate their invoices to the Finance lead.</textarea>
+            <div class="field-row">
+              <div><label>Scope</label><select id="cx-scope"><option>org</option><option>team:finance</option><option>team:ops</option><option>team:sales</option><option>team:hr</option></select></div>
+              <div><label>Importance</label><input id="cx-imp" type="number" min="0" max="1" step="0.05" value="0.6" /></div>
+            </div>
+            <div style="margin-top:12px"><button class="btn tui-press" id="cx-remember" onclick="cxRemember()">Store</button></div>
+          </div>
+          <div class="card">
+            <h2>Forgetting</h2>
+            <p class="lead">Decay prunes stale, low-value memories. Pinned facts survive.</p>
+            <label>Simulate time (hours)</label>
+            <input id="cx-horizon" type="number" value="720" />
+            <div class="chips" style="margin-top:12px">
+              <button class="btn ghost sm" onclick="cxForget(true)">Simulate</button>
+              <button class="btn danger sm" onclick="cxForget(false)">Apply</button>
+              <button class="btn ghost sm" onclick="cxContradictions()">Contradictions</button>
+            </div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <h2>Recall</h2>
+            <input id="cx-query" value="Which vendors need special payment handling?" />
+            <div class="field-row" style="margin-top:10px;align-items:end">
+              <div style="flex:2"><label>Context budget · <span id="cx-budval">160</span> tokens</label><input id="cx-budget" type="range" min="40" max="600" step="20" value="160" oninput="document.getElementById('cx-budval').textContent=this.value" /></div>
+              <div style="flex:0 0 auto"><button class="btn tui-press" id="cx-recall" onclick="cxRecall()">Recall</button></div>
+            </div>
+            <p class="lead" style="margin:8px 0 0">Budgeted recall packs the most valuable memories into the context window.</p>
+          </div>
+          <div class="card"><div id="cx-out"><div class="empty">Store memories, then recall them within a token budget.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SENATE -->
+    <section id="view-senate" class="view">
+      <div class="grid c2">
+        <div class="stack">
+          <div class="card">
+            <h2><span class="eyebrow track">Infer pipeline</span> Senate</h2>
+            <p class="lead">Specialists debate to a consensus, measured against one agent.</p>
+            <label>Decision</label>
+            <textarea id="sn-topic">Should we migrate our core billing platform to multi-region active-active next quarter?</textarea>
+            <div class="field-row" style="align-items:end">
+              <div style="flex:0 0 90px"><label>Rounds</label><input id="sn-rounds" type="number" min="1" max="4" value="2" /></div>
+              <div><button class="btn block tui-press" id="sn-run" onclick="snRun()">Convene</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Negotiation</h2>
+            <p class="lead">Two conflicting parties trade offers until they settle.</p>
+            <label>Scenario</label>
+            <select id="sn-preset"></select>
+            <div style="margin-top:12px"><button class="btn block tui-press" id="sn-neg" onclick="snNegotiate()">Negotiate</button></div>
+          </div>
+        </div>
+        <div class="card"><div id="sn-out"><div class="empty">Convene a debate or run a negotiation.</div></div></div>
+      </div>
+    </section>
+
+    <!-- AUTOPILOT -->
+    <section id="view-autopilot" class="view">
+      <div class="grid c2">
+        <div class="card">
+          <h2><span class="eyebrow track">Execute pipeline</span> Autopilot</h2>
+          <p class="lead">Workflows run themselves and stop for a human when it matters.</p>
+          <label>Workflow</label>
+          <select id="ap-wf" onchange="apSelect()"></select>
+          <p class="lead" id="ap-desc" style="margin-top:8px"></p>
+          <label>Input</label>
+          <textarea id="ap-input"></textarea>
+          <div id="ap-role-wrap" style="display:none"><label>Role</label><input id="ap-role" value="Senior Backend Engineer" /></div>
+          <div style="margin-top:12px"><button class="btn tui-press" id="ap-start" onclick="apStart()">Run workflow</button></div>
+        </div>
+        <div class="card"><div id="ap-out"><div class="empty">Run a workflow. It may pause to ask you a question or for approval.</div></div></div>
+      </div>
+    </section>
+
+    <!-- STUDIO -->
+    <section id="view-studio" class="view">
+      <div class="chips" style="margin-bottom:14px">
+        <button class="btn sm tui-press" id="st-mode-reel" onclick="stMode('reel')">🎬 Reel producer</button>
+        <button class="btn ghost sm tui-press" id="st-mode-drama" onclick="stMode('drama')">🎭 Short drama</button>
+      </div>
+
+      <!-- REEL PRODUCER -->
+      <div id="st-panel-reel" class="grid c2">
+        <div class="card">
+          <h2><span class="eyebrow track">Narrate pipeline</span> Reel producer</h2>
+          <p class="lead">Topic → script → voiceover → footage → subtitles → a real MP4. Fully on the Qwen media plane.</p>
+          <label>Topic</label>
+          <textarea id="rl-topic">how QWENFINITY gives an enterprise one shared AI memory across every team</textarea>
+          <label>Or paste your own script (optional)</label>
+          <textarea id="rl-script" placeholder="Leave blank to have Qwen write the script."></textarea>
+          <div class="field-row">
+            <div><label>Aspect</label>
+              <select id="rl-aspect"><option value="9:16">9:16 vertical</option><option value="16:9">16:9 wide</option><option value="1:1">1:1 square</option></select>
+            </div>
+            <div><label>Segments</label><input id="rl-segments" type="number" min="2" max="8" value="4" /></div>
+          </div>
+          <div class="field-row">
+            <div><label>Footage</label>
+              <select id="rl-source"><option value="auto">auto (Qwen image → rendered)</option><option value="qwen-image">Qwen image</option><option value="stock">stock</option><option value="rendered">rendered cards</option></select>
+            </div>
+            <div><label>Voice</label><input id="rl-voice" value="longxiaochun" /></div>
+          </div>
+          <div style="margin-top:12px"><button class="btn tui-press" id="rl-run" onclick="rlRun()">Produce reel</button></div>
+        </div>
+        <div class="card"><div id="rl-out"><div class="empty">Produce a reel. The assembled vertical video, script, keywords, subtitles and per-stage Qwen models appear here.</div></div></div>
+      </div>
+
+      <!-- SHORT DRAMA -->
+      <div id="st-panel-drama" class="grid c2" style="display:none">
+        <div class="card">
+          <h2><span class="eyebrow track">Narrate pipeline</span> Short drama</h2>
+          <p class="lead">A writers' room, then the full pipeline, under a token budget.</p>
+          <label>Brief</label>
+          <textarea id="st-brief">A new engineer's first day, where they help save a production outage and earn the team's trust.</textarea>
+          <div class="field-row">
+            <div><label>Scenes</label><input id="st-scenes" type="number" min="1" max="6" value="4" /></div>
+            <div><label>Token budget</label><input id="st-budget" type="number" value="12000" /></div>
+          </div>
+          <label>Tone</label><input id="st-tone" value="cinematic, hopeful" />
+          <div style="margin-top:12px"><button class="btn tui-press" id="st-run" onclick="stRun()">Produce</button></div>
+        </div>
+        <div class="card"><div id="st-out"><div class="empty">Produce a short. Treatment, storyboard, video and a playable voice track appear here.</div></div></div>
+      </div>
+    </section>
+
+    <!-- EDGE -->
+    <section id="view-edge" class="view">
+      <div class="grid c2">
+        <div class="card">
+          <h2><span class="eyebrow track">Assess pipeline</span> Edge</h2>
+          <p class="lead">Perceive at the edge, reason in the cloud, degrade offline.</p>
+          <div id="ed-devices"></div>
+          <div class="chips" style="margin-top:12px">
+            <button class="btn tui-press" id="ed-sweep" onclick="edSweep()">Run sweep</button>
+            <button class="btn ghost sm" id="ed-sync" onclick="edSync()">Sync queue (<span id="ed-qn">0</span>)</button>
+          </div>
+          <div class="legend" style="margin-top:10px"><span class="tag ai">online→cloud</span><span class="tag dsa">degraded→cloud</span><span class="tag mock">offline→local</span></div>
+        </div>
+        <div class="card"><div id="ed-out"><div class="empty">Sweep the fleet across mixed link quality: cloud, offline fallback, privacy, escalation.</div></div></div>
+      </div>
+    </section>
+
+    <!-- GUARDIAN -->
+    <section id="view-guardian" class="view">
+      <div class="grid c2">
+        <div class="stack">
+          <div class="card">
+            <h2><svg class="ic" style="width:18px;color:var(--core)"><use href="#i-shield"/></svg> Governor</h2>
+            <p class="lead">Live token spend against a session budget.</p>
+            <div id="gd-gov" class="stats"></div>
+          </div>
+          <div class="card">
+            <h2>RAI gate</h2>
+            <p class="lead">Test how the responsible-AI gate classifies an intent.</p>
+            <input id="gd-text" value="Plan our quarterly vendor risk review." />
+            <div style="margin-top:12px"><button class="btn tui-press" id="gd-check" onclick="gdCheck()">Check</button></div>
+            <div id="gd-out" style="margin-top:12px"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2><svg class="ic" style="width:18px;color:var(--core)"><use href="#i-chip"/></svg> Alibaba Cloud proof</h2>
+          <p class="lead">The backend invokes Alibaba Cloud (DashScope) services.</p>
+          <div id="proof"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELEMETRY -->
+    <section id="view-telemetry" class="view">
+      <div class="grid c2">
+        <div class="card">
+          <h2><svg class="ic" style="width:18px;color:var(--core)"><use href="#i-pulse"/></svg> Model plane</h2>
+          <p class="lead">Which Qwen model &amp; provider served each call, live.</p>
+          <div id="tm-stats" class="stats"></div>
+          <div id="tm-prov" class="chips" style="margin:10px 0"></div>
+        </div>
+        <div class="card"><h2>Feed</h2><div id="feed" class="feed"><div class="empty">Waiting for gateway calls…</div></div></div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="view-gallery" class="view">
+      <div class="card">
+        <h2><svg class="ic" style="width:18px;color:var(--core)"><use href="#i-gallery"/></svg> Gallery</h2>
+        <p class="lead">Every successful output from every pipeline, cached here — recall a memory, a consensus, an executed workflow, a produced reel, an edge sweep, or a full Raiden orchestration.</p>
+        <div id="gal-filter" class="chips" style="margin:4px 0 14px"></div>
+        <div id="gal-out"><div class="empty">Run anything — from Raiden or any pipeline — and its successful output is cached here.</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

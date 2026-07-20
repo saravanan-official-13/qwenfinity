@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Env & secrets
+.env
+
+# Runtime data & logs
+data/*.json
+data/reels/
+*.log
+.qwenfinity_server.log
+.runid
+
+# OS
+.DS_Store
